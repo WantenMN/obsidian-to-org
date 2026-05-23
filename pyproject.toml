@@ -1,21 +1,19 @@
-[tool.poetry]
+[project]
 name = "obsidian-to-org"
 version = "0.1.0"
 description = "Convert Obsidian Markdown files to org-roam"
-license = "GPL-3"
-authors = ["Jonathan Lange <jml@mumak.net>"]
+license = "GPL-3.0-only"
+authors = [{ name = "Jonathan Lange", email = "jml@mumak.net" }]
 readme = "README.md"
+requires-python = ">=3.10"
 
-[tool.poetry.scripts]
+[project.scripts]
 obsidian-to-org = "obsidian_to_org.__main__:single_file"
 obsidian-to-org-roam = "obsidian_to_org.__main__:convert_directory"
 
-[tool.poetry.dependencies]
-python = "^3.10"
-
-[tool.poetry.dev-dependencies]
-pytest = "^7.1.2"
+[dependency-groups]
+dev = ["pytest>=7.1.2"]
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
